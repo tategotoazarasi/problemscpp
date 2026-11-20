@@ -256,4 +256,21 @@ namespace leetcode::hw {
 			ASSERT_EQ(32, Solution::minimumVisitedCells(grid));
 		}
 	}// namespace minimum_number_of_visited_cells_in_a_grid
+
+	namespace unique_paths_ii {
+		TEST(unique_paths_ii, case1) {
+			vector<vector<int>> obstacleGrid = {{0, 0, 0}, {0, 1, 0}, {0, 0, 0}};
+			ASSERT_EQ(2, Solution::uniquePathsWithObstacles(obstacleGrid));
+		}
+
+		TEST(unique_paths_ii, case2) {
+			vector<vector<int>> obstacleGrid = {{0, 1}, {0, 0}};
+			ASSERT_EQ(1, Solution::uniquePathsWithObstacles(obstacleGrid));
+		}
+
+		TEST(unique_paths_ii, case3) {
+			vector<vector<int>> obstacleGrid = {{1}};
+			ASSERT_EQ(0, Solution::uniquePathsWithObstacles(obstacleGrid));
+		}
+	}// namespace unique_paths_ii
 }// namespace leetcode::hw

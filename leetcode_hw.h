@@ -133,6 +133,13 @@ namespace leetcode::hw {
 			int static minimumVisitedCells(vector<vector<int>> &grid);
 		};
 	}// namespace minimum_number_of_visited_cells_in_a_grid
+
+	namespace unique_paths_ii {
+		class Solution {
+		public:
+			int static uniquePathsWithObstacles(vector<vector<int>> &obstacleGrid);
+		};
+	}// namespace unique_paths_ii
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H
