@@ -446,4 +446,34 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw118
+
+	namespace realhw119 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int a;
+			vector<int> vec = {};
+			while(cin >> a) {
+				vec.push_back(a);
+			}
+			//vector<int> rmax(vec.size(), -1);
+			vector<int> rmin(vec.size(), INT_MAX);
+			for(int i = vec.size() - 2; i >= 0; i--) {
+				//rmax[i] = max((i + 1 < vec.size() ? rmax[i + 1] : -1), vec[i]);
+				rmin[i] = min(rmin[i + 1], vec[i + 1]);
+			}
+			int current_max = -1;
+			//int current_min = INT_MAX;
+			int ans = 0;
+			for(int i = 0; i < vec.size(); i++) {
+				current_max = max(vec[i], current_max);
+				//current_min = min(vec[i], current_min);
+				if(current_max <= rmin[i]) {
+					ans++;
+					current_max = -1;
+					//current_min = INT_MAX;
+				}
+			}
+			cout << ans;
+			return 0;
+		}
+	}// namespace realhw119
 };// namespace nowcoder
