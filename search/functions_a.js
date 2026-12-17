@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['killprocess_0',['killProcess',['../df/d5c/a02933.html#ab3beea54500e469e44fa1e56871a8beb',1,'leetcode::kill_process::Solution']]],
-  ['knightprobability_1',['knightProbability',['../d4/dc0/a02225.html#aa778581a1cd8b722fba7ede7ca818493',1,'leetcode::knight_probability_in_chessboard::Solution']]],
-  ['ksmallestpairs_2',['kSmallestPairs',['../dc/dc8/a01929.html#ad10110d7c72b7b6e5c5fc388d87c02be',1,'leetcode::find_k_pairs_with_smallest_sums::Solution']]],
-  ['kthpalindrome_3',['kthPalindrome',['../dc/db6/a02533.html#a3357807af1462d4c9f6342a8b266c8af',1,'leetcode::find_palindrome_with_fixed_length::Solution']]]
+  ['killprocess_0',['killProcess',['../d2/d46/a02937.html#ab3beea54500e469e44fa1e56871a8beb',1,'leetcode::kill_process::Solution']]],
+  ['knightprobability_1',['knightProbability',['../da/d3b/a02229.html#aa778581a1cd8b722fba7ede7ca818493',1,'leetcode::knight_probability_in_chessboard::Solution']]],
+  ['ksmallestpairs_2',['kSmallestPairs',['../dc/da7/a01933.html#ad10110d7c72b7b6e5c5fc388d87c02be',1,'leetcode::find_k_pairs_with_smallest_sums::Solution']]],
+  ['kthpalindrome_3',['kthPalindrome',['../d1/d2e/a02537.html#a3357807af1462d4c9f6342a8b266c8af',1,'leetcode::find_palindrome_with_fixed_length::Solution']]]
 ];
