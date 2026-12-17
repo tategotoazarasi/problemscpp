@@ -140,6 +140,14 @@ namespace leetcode::hw {
 			int static uniquePathsWithObstacles(vector<vector<int>> &obstacleGrid);
 		};
 	}// namespace unique_paths_ii
+
+	namespace koko_eating_bananas {
+		class Solution {
+		public:
+			static int get_h(const vector<int> &piles, int k);
+			static int minEatingSpeed(vector<int> &piles, int h);
+		};
+	}// namespace koko_eating_bananas
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

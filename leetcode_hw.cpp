@@ -426,4 +426,31 @@ namespace leetcode::hw {
 			return dp[m - 1][n - 1];
 		}
 	}// namespace unique_paths_ii
+
+	namespace koko_eating_bananas {
+		int Solution::get_h(const vector<int> &piles, int k) {
+			int h = 0;
+			for(const auto &pile: piles) {
+				h += pile / k;
+				if(pile % k != 0) {
+					h++;
+				}
+			}
+			return h;
+		}
+		int Solution::minEatingSpeed(vector<int> &piles, int h) {
+			int l = 1;
+			int r = ranges::max(piles);
+			while(l < r) {
+				int k     = (l + r) / 2;
+				int h_mid = get_h(piles, k);
+				if(h_mid > h) {
+					l = k + 1;
+				} else {
+					r = k;
+				}
+			}
+			return (l + r) / 2;
+		}
+	}// namespace koko_eating_bananas
 }// namespace leetcode::hw

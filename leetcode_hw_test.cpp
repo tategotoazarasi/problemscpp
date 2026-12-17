@@ -273,4 +273,21 @@ namespace leetcode::hw {
 			ASSERT_EQ(0, Solution::uniquePathsWithObstacles(obstacleGrid));
 		}
 	}// namespace unique_paths_ii
+
+	namespace koko_eating_bananas {
+		TEST(koko_eating_bananas, case1) {
+			vector<int> piles = {3, 6, 7, 11};
+			ASSERT_EQ(4, Solution::minEatingSpeed(piles, 8));
+		}
+
+		TEST(koko_eating_bananas, case2) {
+			vector<int> piles = {30, 11, 23, 4, 20};
+			ASSERT_EQ(30, Solution::minEatingSpeed(piles, 5));
+		}
+
+		TEST(koko_eating_bananas, case3) {
+			vector<int> piles = {30, 11, 23, 4, 20};
+			ASSERT_EQ(23, Solution::minEatingSpeed(piles, 6));
+		}
+	}// namespace koko_eating_bananas
 }// namespace leetcode::hw
