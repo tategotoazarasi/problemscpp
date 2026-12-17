@@ -476,4 +476,55 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw119
+
+	namespace realhw90 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int n = 0;
+			unordered_map<unsigned long long, int> cnt;
+			unordered_set<unsigned long long> ones, twos;
+			unsigned long long input;
+			while(cin >> input) {
+				n++;
+				cnt[input]++;
+				if(cnt[input] > 2) {
+					cout << "null";
+					return 0;
+				}
+				if(cnt[input] == 2) {
+					twos.insert(input);
+					ones.erase(input);
+				} else {
+					ones.insert(input);
+				}
+			}
+
+			vector<unsigned long long> ga      = {};
+			vector<unsigned long long> gb      = {};
+			vector<unsigned long long> one_vec = vector<unsigned long long>(ones.begin(), ones.end());
+			vector<unsigned long long> two_vec = vector<unsigned long long>(twos.begin(), twos.end());
+			sort(one_vec.begin(), one_vec.end());
+			sort(two_vec.begin(), two_vec.end());
+			for(const auto &two: two_vec) {
+				ga.push_back(two);
+				gb.push_back(two);
+			}
+			for(const auto &one: one_vec) {
+				if(ga.size() < n / 2) {
+					ga.push_back(one);
+				} else {
+					gb.push_back(one);
+				}
+			}
+			sort(ga.begin(), ga.end());
+			sort(gb.begin(), gb.end());
+			for(const auto &g: ga) {
+				cout << g << ' ';
+			}
+			cout << endl;
+			for(const auto &g: gb) {
+				cout << g << ' ';
+			}
+			return 0;
+		}
+	}// namespace realhw90
 };// namespace nowcoder

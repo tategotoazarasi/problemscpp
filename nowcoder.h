@@ -99,6 +99,10 @@ namespace nowcoder {
 	namespace realhw119 {
 		int main(std::istream &cin, std::ostream &cout);
 	}
+
+	namespace realhw90 {
+		int main(std::istream &cin, std::ostream &cout);
+	}
 };// namespace nowcoder
 
 
