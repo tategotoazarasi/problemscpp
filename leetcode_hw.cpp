@@ -453,4 +453,29 @@ namespace leetcode::hw {
 			return (l + r) / 2;
 		}
 	}// namespace koko_eating_bananas
+
+	namespace asteroid_collision {
+		vector<int> Solution::asteroidCollision(vector<int> &asteroids) {
+			vector<int> ans = {};
+			for(auto const &asteroid: asteroids) {
+				bool asteroid_destroyed = false;
+				if(asteroid < 0) {
+					while(!ans.empty() && ans.back() > 0 && !asteroid_destroyed) {
+						if(-asteroid > ans.back()) {
+							ans.pop_back();
+						} else if(-asteroid == ans.back()) {
+							ans.pop_back();
+							asteroid_destroyed = true;
+						} else {
+							asteroid_destroyed = true;
+						}
+					}
+				}
+				if(!asteroid_destroyed) {
+					ans.push_back(asteroid);
+				}
+			}
+			return ans;
+		}
+	}// namespace asteroid_collision
 }// namespace leetcode::hw

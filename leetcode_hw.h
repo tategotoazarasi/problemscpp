@@ -148,6 +148,13 @@ namespace leetcode::hw {
 			static int minEatingSpeed(vector<int> &piles, int h);
 		};
 	}// namespace koko_eating_bananas
+
+	namespace asteroid_collision {
+		class Solution {
+		public:
+			static vector<int> asteroidCollision(vector<int> &asteroids);
+		};
+	}// namespace asteroid_collision
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

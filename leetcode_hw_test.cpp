@@ -290,4 +290,30 @@ namespace leetcode::hw {
 			ASSERT_EQ(23, Solution::minEatingSpeed(piles, 6));
 		}
 	}// namespace koko_eating_bananas
+
+	namespace asteroid_collision {
+		TEST(asteroid_collision, case1) {
+			vector<int> asteroids = {5, 10, -5};
+			vector<int> ans       = {5, 10};
+			ASSERT_EQ(ans, Solution::asteroidCollision(asteroids));
+		}
+
+		TEST(asteroid_collision, case2) {
+			vector<int> asteroids = {8, -8};
+			vector<int> ans       = {};
+			ASSERT_EQ(ans, Solution::asteroidCollision(asteroids));
+		}
+
+		TEST(asteroid_collision, case3) {
+			vector<int> asteroids = {10, 2, -5};
+			vector<int> ans       = {10};
+			ASSERT_EQ(ans, Solution::asteroidCollision(asteroids));
+		}
+
+		TEST(asteroid_collision, case4) {
+			vector<int> asteroids = {3, 5, -6, 2, -1, 4};
+			vector<int> ans       = {-6, 2, 4};
+			ASSERT_EQ(ans, Solution::asteroidCollision(asteroids));
+		}
+	}// namespace asteroid_collision
 }// namespace leetcode::hw
