@@ -9,6 +9,7 @@
 #include <cmath>
 #include <iostream>
 #include <list>
+#include <queue>
 #include <sstream>
 #include <stack>
 #include <string>
@@ -527,4 +528,55 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw90
+
+	namespace realhw91 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int m, n;
+			cin >> m >> n;
+			vector<vector<int>> g = vector<vector<int>>(m, vector<int>(n));
+			for(int i = 0; i < m; i++) {
+				for(int j = 0; j < n; j++) {
+					cin >> g[i][j];
+				}
+			}
+			int x, y;
+			unordered_set<int> s;
+			while(cin >> x >> y) {
+				s.insert(x * n + y);
+			}
+			s.erase(x * n + y);
+
+			if(g[x][y] == 0) {
+				cout << -1;
+				return 0;
+			}
+
+			unordered_set<int> vis   = {};
+			priority_queue<Frame> pq = {};
+			pq.push(Frame{x, y, 0});
+			while(!pq.empty()) {
+				auto [xx, yy, dd] = pq.top();
+				pq.pop();
+				if(vis.contains(xx * n + yy)) {
+					continue;
+				}
+				vis.insert(xx * n + yy);
+				if(s.contains(xx * n + yy)) {
+					cout << dd;
+					return 0;
+				}
+				pair<int, int> next4[4] = {make_pair(1, 0), make_pair(-1, 0), make_pair(0, 1), make_pair(0, -1)};
+				for(auto &[fst, snd]: next4) {
+					int next_x = xx + fst;
+					int next_y = yy + snd;
+					if(0 <= next_x && next_x < m && 0 <= next_y && next_y < n && g[next_x][next_y] != 0 && !vis.contains(next_x * n + next_y)) {
+						pq.push(Frame(next_x, next_y, dd + g[next_x][next_y]));
+					}
+				}
+			}
+
+			cout << -1;
+			return 0;
+		}
+	}// namespace realhw91
 };// namespace nowcoder

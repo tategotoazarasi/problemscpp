@@ -103,6 +103,19 @@ namespace nowcoder {
 	namespace realhw90 {
 		int main(std::istream &cin, std::ostream &cout);
 	}
+
+	namespace realhw91 {
+		struct Frame {
+		public:
+			int x;
+			int y;
+			int dist;
+			bool operator<(const Frame &f2) const {
+				return this->dist > f2.dist;
+			}
+		};
+		int main(std::istream &cin, std::ostream &cout);
+	}// namespace realhw91
 };// namespace nowcoder
 
 
