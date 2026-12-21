@@ -316,4 +316,18 @@ namespace leetcode::hw {
 			ASSERT_EQ(ans, Solution::asteroidCollision(asteroids));
 		}
 	}// namespace asteroid_collision
+
+	namespace is_subsequence {
+		TEST(is_subsequence, case1) {
+			ASSERT_TRUE(Solution::isSubsequence("abc", "ahbgdc"));
+		}
+
+		TEST(is_subsequence, case2) {
+			ASSERT_FALSE(Solution::isSubsequence("axc", "ahbgdc"));
+		}
+
+		TEST(is_subsequence, cased3) {
+			ASSERT_TRUE(Solution::isSubsequence("", "ahbgdc"));
+		}
+	}// namespace is_subsequence
 }// namespace leetcode::hw

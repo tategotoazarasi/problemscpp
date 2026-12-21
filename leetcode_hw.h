@@ -155,6 +155,13 @@ namespace leetcode::hw {
 			static vector<int> asteroidCollision(vector<int> &asteroids);
 		};
 	}// namespace asteroid_collision
+
+	namespace is_subsequence {
+		class Solution {
+		public:
+			static bool isSubsequence(string s, string t);
+		};
+	}// namespace is_subsequence
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

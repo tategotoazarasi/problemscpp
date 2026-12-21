@@ -478,4 +478,22 @@ namespace leetcode::hw {
 			return ans;
 		}
 	}// namespace asteroid_collision
+
+	namespace is_subsequence {
+		bool Solution::isSubsequence(string s, string t) {
+			if(s.empty()) {
+				return true;
+			}
+			int si = 0;
+			for(const char &c: t) {
+				if(c == s[si]) {
+					si++;
+					if(si == s.length()) {
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+	}// namespace is_subsequence
 }// namespace leetcode::hw
