@@ -326,4 +326,38 @@ namespace nowcoder {
 			ASSERT_EQ("-1", ans);
 		}
 	}// namespace realhw91
+
+	namespace realhw92 {
+		TEST(realhw92, case1) {
+			std::istringstream in("4 5\n0 2 3 4\n2 -1 -1 4\n2 0 -1 3\n4 4 4 4\n4 0 0 1");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("11", ans);
+		}
+
+		TEST(realhw92, case2) {
+			std::istringstream in("1 1\n-10");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("10", ans);
+		}
+
+		TEST(realhw92, case3) {
+			std::istringstream in("4 4\n0 2 3 4\n2 0 0 4\n2 0 0 3\n4 4 4 4");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("8", ans);
+		}
+
+		TEST(realhw92, case4) {
+			std::istringstream in("2 2\n-500 -500\n-500 -500");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("2000", ans);
+		}
+	}// namespace realhw92
 };// namespace nowcoder

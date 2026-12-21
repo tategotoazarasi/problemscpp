@@ -116,6 +116,27 @@ namespace nowcoder {
 		};
 		int main(std::istream &cin, std::ostream &cout);
 	}// namespace realhw91
+
+	namespace realhw92 {
+		class Frame {
+		public:
+			int x;
+			int y;
+			int h;
+			bool operator<(const Frame &f2) const {
+				return this->h > f2.h;
+			}
+			bool operator==(const Frame &f2) const {
+				return this->x == f2.x && this->y == f2.y;
+			}
+		};
+		struct FrameHash {
+			size_t operator()(const Frame &p) const {
+				return p.y * 300 + p.x;
+			}
+		};
+		int main(std::istream &cin, std::ostream &cout);
+	}// namespace realhw92
 };// namespace nowcoder
 
 

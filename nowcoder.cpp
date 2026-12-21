@@ -5,6 +5,7 @@
 #include "nowcoder.h"
 
 #include <algorithm>
+#include <array>
 #include <climits>
 #include <cmath>
 #include <iostream>
@@ -579,4 +580,55 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw91
+
+	namespace realhw92 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int m, n;
+			cin >> n >> m;
+			int ans               = 0;
+			vector<vector<int>> p = vector<vector<int>>(m, vector<int>(n));
+			for(int i = 0; i < m; i++) {
+				for(int j = 0; j < n; j++) {
+					cin >> p[i][j];
+				}
+			}
+			unordered_set<Frame, FrameHash> vis = {};
+			priority_queue<Frame> pq            = {};
+			for(int i = 0; i < m; i++) {
+				pq.push(Frame{i, -1, 0});
+				pq.push(Frame{i, n, 0});
+				vis.insert(Frame{i, -1, 0});
+				vis.insert(Frame{i, n, 0});
+			}
+			for(int i = 0; i < n; i++) {
+				pq.push(Frame{-1, i, 0});
+				pq.push(Frame{m, i, 0});
+				vis.insert(Frame{-1, i, 0});
+				vis.insert(Frame{m, i, 0});
+			}
+			while(!pq.empty()) {
+				auto [x, y, h] = pq.top();
+				pq.pop();
+				array<pair<int, int>, 4> nds = {
+				        make_pair(0, 1),
+				        make_pair(1, 0),
+				        make_pair(0, -1),
+				        make_pair(-1, 0),
+				};
+				for(const auto &[ndx, ndy]: nds) {
+					int nx = x + ndx;
+					int ny = y + ndy;
+					if(0 <= nx && nx < m && 0 <= ny && ny < n && !vis.contains(Frame{nx, ny, 0})) {
+						ans += max(0, h - p[nx][ny]);
+						p[nx][ny] = max(h, p[nx][ny]);
+						Frame f   = {nx, ny, p[nx][ny]};
+						pq.push(f);
+						vis.insert(f);
+					}
+				}
+			}
+			cout << ans;
+			return 0;
+		}
+	}// namespace realhw92
 };// namespace nowcoder
