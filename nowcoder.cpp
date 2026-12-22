@@ -631,4 +631,34 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw92
+
+	namespace realhw45 {
+		addr::addr(string str) {
+			this->str = str;
+			istringstream iss(str);
+			char dot;
+			iss >> v[0] >> dot >> v[1] >> dot >> v[2] >> dot >> v[3];
+		}
+		int main(std::istream &cin, std::ostream &cout) {
+			int n;
+			cin >> n;
+			string str;
+			vector<addr> vec(n);
+			for(int i = 0; i < n; i++) {
+				cin >> str;
+				vec[i] = addr(str);
+			}
+			sort(vec.begin(), vec.end());
+			deque<addr> deq = deque<addr>(vec.begin(), vec.end());
+			while(!deq.empty()) {
+				cout << deq.front().str << ' ';
+				deq.pop_front();
+				if(!deq.empty()) {
+					cout << deq.back().str << ' ';
+					deq.pop_back();
+				}
+			}
+			return 0;
+		}
+	}// namespace realhw45
 };// namespace nowcoder

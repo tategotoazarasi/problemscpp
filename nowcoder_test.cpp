@@ -360,4 +360,14 @@ namespace nowcoder {
 			ASSERT_EQ("2000", ans);
 		}
 	}// namespace realhw92
+
+	namespace realhw45 {
+		TEST(realhw45, case1) {
+			std::istringstream in("5\n1.126.127.128\n3.36.80.34\n35.107.224.55\n101.21.35.63\n80.42.126.88");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("1.126.127.128 101.21.35.63 3.36.80.34 80.42.126.88 35.107.224.55 ", ans);
+		}
+	}// namespace realhw45
 };// namespace nowcoder

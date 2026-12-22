@@ -4,6 +4,7 @@
 
 #ifndef PROBLEMSCPP_NOWCODER_H
 #define PROBLEMSCPP_NOWCODER_H
+#include <array>
 #include <climits>
 #include <iosfwd>
 #include <istream>
@@ -137,6 +138,25 @@ namespace nowcoder {
 		};
 		int main(std::istream &cin, std::ostream &cout);
 	}// namespace realhw92
+
+	namespace realhw45 {
+		class addr {
+		public:
+			string str;
+			array<int, 4> v;
+			addr(string str);
+			addr() = default;
+			bool operator<(const addr &a2) const {
+				for(int i = 0; i < 4; i++) {
+					if(this->v[i] != a2.v[i]) {
+						return this->v[i] < a2.v[i];
+					}
+				}
+				return false;
+			}
+		};
+		int main(std::istream &cin, std::ostream &cout);
+	}// namespace realhw45
 };// namespace nowcoder
 
 
