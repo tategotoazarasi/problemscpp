@@ -5,6 +5,7 @@
 #ifndef PROBLEMSCPP_LEETCODE_HW_H
 #define PROBLEMSCPP_LEETCODE_HW_H
 #include <set>
+#include <stack>
 #include <string>
 #include <vector>
 
@@ -164,9 +165,18 @@ namespace leetcode::hw {
 	}// namespace is_subsequence
 
 	namespace basic_calculator {
+		class Frame {
+		public:
+			bool is_op    = false;
+			long long num = 0;
+			char op;
+			Frame() = default;
+			Frame(char op): op(op), is_op(true) {};
+			Frame(long long num): num(num), is_op(false) {};
+		};
+		long long calc_stk(stack<Frame> &stk);
 		class Solution {
 		public:
-			static int calculate(const string &s, int l, int r);
 			static int calculate(string s);
 		};
 	}// namespace basic_calculator

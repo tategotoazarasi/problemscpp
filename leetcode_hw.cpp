@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <array>
+#include <assert.h>
 #include <deque>
 #include <iostream>
 #include <limits.h>
@@ -498,42 +499,55 @@ namespace leetcode::hw {
 	}// namespace is_subsequence
 
 	namespace basic_calculator {
-		int Solution::calculate(const string &s, int l, int r) {
-			if(l > r) {
+		long long calc_stk(stack<Frame> &stk) {
+			if(stk.empty()) {
 				return 0;
 			}
-			int cnt = 0;
-			for(int i = r; i >= l; i--) {
-				if(s[i] == '(') {
-					cnt--;
-				} else if(s[i] == ')') {
-					cnt++;
-				} else if(s[i] == '+' && cnt == 0) {
-					return calculate(s, l, i - 1) + calculate(s, i + 1, r);
-				} else if(s[i] == '-' && cnt == 0) {
-					return calculate(s, l, i - 1) - calculate(s, i + 1, r);
+			assert(!stk.top().is_op);
+			long long num = stk.top().num;
+			stk.pop();
+			if(stk.empty()) {
+				return num;
+			}
+			assert(stk.top().is_op);
+			char c = stk.top().op;
+			stk.pop();
+			if(c == '+') {
+				return calc_stk(stk) + num;
+			}
+			if(c == '-') {
+				if(!stk.empty() && stk.top().is_op) {
+					stk.emplace(0ll);
 				}
+				return calc_stk(stk) - num;
 			}
-			if(s[l] == '(' && s[r] == ')') {
-				return calculate(s, l + 1, r - 1);
-			}
-			int ret = 0;
-			for(int i = l; i <= r; i++) {
-				ret *= 10;
-				ret += s[i] - '0';
-			}
-			return ret;
+			assert(c == '(');
+			return num;
 		}
-
 		int Solution::calculate(string s) {
-			ostringstream ss;
+			stack<Frame> stk = {};
 			for(const char &c: s) {
-				if(!isspace(c)) {
-					ss << c;
+				if(isdigit(c)) {
+					if(!stk.empty() && !stk.top().is_op) {
+						long long tmp = stk.top().num;
+						tmp *= 10;
+						tmp += c - '0';
+						stk.pop();
+						stk.emplace(tmp);
+					} else {
+						long long tmp = c - '0';
+						stk.emplace(tmp);
+					}
+				} else if(c == ')') {
+					long long num = calc_stk(stk);
+					stk.emplace(num);
+				} else if(isspace(c)) {
+					continue;
+				} else {
+					stk.emplace(c);
 				}
 			}
-			s = ss.str();
-			return calculate(s, 0, s.length() - 1);
+			return calc_stk(stk);
 		}
 	}// namespace basic_calculator
 }// namespace leetcode::hw
