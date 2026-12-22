@@ -162,6 +162,14 @@ namespace leetcode::hw {
 			static bool isSubsequence(string s, string t);
 		};
 	}// namespace is_subsequence
+
+	namespace basic_calculator {
+		class Solution {
+		public:
+			static int calculate(const string &s, int l, int r);
+			static int calculate(string s);
+		};
+	}// namespace basic_calculator
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

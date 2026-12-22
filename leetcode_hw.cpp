@@ -496,4 +496,44 @@ namespace leetcode::hw {
 			return false;
 		}
 	}// namespace is_subsequence
+
+	namespace basic_calculator {
+		int Solution::calculate(const string &s, int l, int r) {
+			if(l > r) {
+				return 0;
+			}
+			int cnt = 0;
+			for(int i = r; i >= l; i--) {
+				if(s[i] == '(') {
+					cnt--;
+				} else if(s[i] == ')') {
+					cnt++;
+				} else if(s[i] == '+' && cnt == 0) {
+					return calculate(s, l, i - 1) + calculate(s, i + 1, r);
+				} else if(s[i] == '-' && cnt == 0) {
+					return calculate(s, l, i - 1) - calculate(s, i + 1, r);
+				}
+			}
+			if(s[l] == '(' && s[r] == ')') {
+				return calculate(s, l + 1, r - 1);
+			}
+			int ret = 0;
+			for(int i = l; i <= r; i++) {
+				ret *= 10;
+				ret += s[i] - '0';
+			}
+			return ret;
+		}
+
+		int Solution::calculate(string s) {
+			ostringstream ss;
+			for(const char &c: s) {
+				if(!isspace(c)) {
+					ss << c;
+				}
+			}
+			s = ss.str();
+			return calculate(s, 0, s.length() - 1);
+		}
+	}// namespace basic_calculator
 }// namespace leetcode::hw

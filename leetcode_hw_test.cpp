@@ -326,8 +326,34 @@ namespace leetcode::hw {
 			ASSERT_FALSE(Solution::isSubsequence("axc", "ahbgdc"));
 		}
 
-		TEST(is_subsequence, cased3) {
+		TEST(is_subsequence, case3) {
 			ASSERT_TRUE(Solution::isSubsequence("", "ahbgdc"));
 		}
 	}// namespace is_subsequence
+
+	namespace basic_calculator {
+		TEST(basic_calculator, case1) {
+			ASSERT_EQ(2, Solution::calculate("1 + 1"));
+		}
+
+		TEST(basic_calculator, case2) {
+			ASSERT_EQ(3, Solution::calculate("2-1+2"));
+		}
+
+		TEST(basic_calculator, case3) {
+			ASSERT_EQ(23, Solution::calculate("(1+(4+5+2)-3)+(6+8)"));
+		}
+
+		TEST(basic_calculator, case4) {
+			ASSERT_EQ(2, Solution::calculate("-(3+-(5))"));
+		}
+
+		TEST(basic_calculator, case5) {
+			ASSERT_EQ(-2147483648, Solution::calculate("-2147483648"));
+		}
+
+		TEST(basic_calculator, case6) {
+			ASSERT_EQ(0, Solution::calculate("3-2-1"));
+		}
+	}// namespace basic_calculator
 }// namespace leetcode::hw
