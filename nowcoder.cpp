@@ -11,6 +11,7 @@
 #include <iostream>
 #include <list>
 #include <queue>
+#include <set>
 #include <sstream>
 #include <stack>
 #include <string>
@@ -661,4 +662,41 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw45
+
+	namespace realhw46 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int m, n, k, s, t;
+			cin >> m >> n >> k;
+			set<int> st                                                = {};
+			priority_queue<int, vector<int>, std::greater<>> batteries = {};
+			for(int i = 1; i <= m; i++) {
+				batteries.push(i);
+			}
+			priority_queue<Event> pq = {};
+			for(int i = 1; i <= n; i++) {
+				cin >> s >> t;
+				Event event = Event(false, s, t, i);
+				pq.push(event);
+			}
+			while(!pq.empty()) {
+				Event event = pq.top();
+				pq.pop();
+				if(event.typ) {
+					// return
+					batteries.push(event.id);
+				} else {
+					// arrival
+					int battery = batteries.top();
+					if(event.id == k) {
+						cout << battery;
+						return 0;
+					}
+					batteries.pop();
+					Event next_event = Event(true, event.t + event.nt, 0, battery);
+					pq.push(next_event);
+				}
+			}
+			return 0;
+		}
+	}// namespace realhw46
 };// namespace nowcoder

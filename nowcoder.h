@@ -157,6 +157,25 @@ namespace nowcoder {
 		};
 		int main(std::istream &cin, std::ostream &cout);
 	}// namespace realhw45
+
+	namespace realhw46 {
+		class Event {
+		public:
+			bool typ;// 0 = arrival 1 = return
+			int t   = 0;
+			int nt  = 0;
+			int id  = 0;
+			Event() = default;
+			Event(bool typ, int t, int nt, int id): typ(typ), t(t), nt(nt), id(id) {}
+			bool operator<(const Event &e2) const {
+				if(t != e2.t) {
+					return t > e2.t;
+				}
+				return typ > e2.typ;
+			}
+		};
+		int main(std::istream &cin, std::ostream &cout);
+	}// namespace realhw46
 };// namespace nowcoder
 
 

@@ -370,4 +370,14 @@ namespace nowcoder {
 			ASSERT_EQ("1.126.127.128 101.21.35.63 3.36.80.34 80.42.126.88 35.107.224.55 ", ans);
 		}
 	}// namespace realhw45
+
+	namespace realhw46 {
+		TEST(realhw45, case1) {
+			std::istringstream in("12 8 4\n50 1\n14 32\n15 2\n22 88\n42 14\n25 14\n9 40\n35 50");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("3", ans);
+		}
+	}// namespace realhw46
 };// namespace nowcoder
