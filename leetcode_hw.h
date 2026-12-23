@@ -180,6 +180,13 @@ namespace leetcode::hw {
 			static int calculate(string s);
 		};
 	}// namespace basic_calculator
+
+	namespace substring_with_concatenation_of_all_words {
+		class Solution {
+		public:
+			static vector<int> findSubstring(string s, vector<string> &words);
+		};
+	}// namespace substring_with_concatenation_of_all_words
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

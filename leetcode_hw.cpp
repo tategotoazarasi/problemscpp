@@ -550,4 +550,60 @@ namespace leetcode::hw {
 			return calc_stk(stk);
 		}
 	}// namespace basic_calculator
+
+	namespace substring_with_concatenation_of_all_words {
+		vector<int> Solution::findSubstring(string s, vector<string> &words) {
+			vector<int> ans          = {};
+			int word_len             = words[0].length();
+			int w                    = words.size() * word_len;
+			unsigned long long power = 1;
+			for(int i = 1; i < word_len; i++) {
+				power *= 26;
+			}
+			vector<unsigned long long> vec(words.size());
+			if(w > s.length()) {
+				return ans;
+			}
+			unordered_map<unsigned long long, int> standard = {};
+			for(const auto &word: words) {
+				unsigned long long hash = 0;
+				for(const auto &c: word) {
+					hash *= 26;
+					hash += (c - 'a');
+				}
+				standard[hash]++;
+			}
+			unordered_map<unsigned long long, int> um = {};
+			for(int i = 0; i < words.size(); i++) {
+				unsigned long long hash = 0;
+				for(int j = i * word_len; j < i * word_len + word_len; j++) {
+					hash *= 26;
+					hash += (s[j] - 'a');
+				}
+				um[hash]++;
+				vec[i] = hash;
+			}
+			if(um == standard) {
+				ans.push_back(0);
+			}
+			for(int i = 0; w + i <= s.length(); i++) {
+				for(int j = 0; j < words.size(); j++) {
+					unsigned long long hash = vec[j];
+					um[hash]--;
+					if(um[hash] == 0) {
+						um.erase(hash);
+					}
+					hash -= power * (s[j * word_len + i] - 'a');
+					hash *= 26;
+					hash += (s[j * word_len + word_len + i] - 'a');
+					vec[j] = hash;
+					um[hash]++;
+				}
+				if(um == standard) {
+					ans.push_back(i + 1);
+				}
+			}
+			return ans;
+		}
+	}// namespace substring_with_concatenation_of_all_words
 }// namespace leetcode::hw

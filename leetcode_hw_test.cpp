@@ -356,4 +356,34 @@ namespace leetcode::hw {
 			ASSERT_EQ(0, Solution::calculate("3-2-1"));
 		}
 	}// namespace basic_calculator
+
+	namespace substring_with_concatenation_of_all_words {
+		TEST(substring_with_concatenation_of_all_words, case1) {
+			string s             = "barfoothefoobarman";
+			vector<string> words = {"foo", "bar"};
+			vector<int> ans      = {0, 9};
+			ASSERT_EQ(ans, Solution::findSubstring(s, words));
+		}
+
+		TEST(substring_with_concatenation_of_all_words, case2) {
+			string s             = "wordgoodgoodgoodbestword";
+			vector<string> words = {"word", "good", "best", "word"};
+			vector<int> ans      = {};
+			ASSERT_EQ(ans, Solution::findSubstring(s, words));
+		}
+
+		TEST(substring_with_concatenation_of_all_words, case3) {
+			string s             = "barfoofoobarthefoobarman";
+			vector<string> words = {"bar", "foo", "the"};
+			vector<int> ans      = {6, 9, 12};
+			ASSERT_EQ(ans, Solution::findSubstring(s, words));
+		}
+
+		TEST(substring_with_concatenation_of_all_words, case4) {
+			string s             = "aaa";
+			vector<string> words = {"a", "a"};
+			vector<int> ans      = {0, 1};
+			ASSERT_EQ(ans, Solution::findSubstring(s, words));
+		}
+	}// namespace substring_with_concatenation_of_all_words
 }// namespace leetcode::hw
