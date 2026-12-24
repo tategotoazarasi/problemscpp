@@ -380,4 +380,14 @@ namespace nowcoder {
 			ASSERT_EQ("3", ans);
 		}
 	}// namespace realhw46
+
+	namespace realhw47 {
+		TEST(realhw47, case1) {
+			std::istringstream in("8\n50 50 1 14 32 15 2 22\n11\n88 42 14 25 14 9 40 35 50 17 32");
+			auto out = std::ostringstream();
+			main(in, out);
+			const auto ans = out.str();
+			ASSERT_EQ("7", ans);
+		}
+	}// namespace realhw47
 };// namespace nowcoder

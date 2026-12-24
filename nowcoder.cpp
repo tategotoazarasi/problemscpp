@@ -699,4 +699,44 @@ namespace nowcoder {
 			return 0;
 		}
 	}// namespace realhw46
+
+	namespace realhw47 {
+		int main(std::istream &cin, std::ostream &cout) {
+			int n, m;
+			cin >> n;
+			vector<int> c = vector<int>(n);
+			for(int i = 0; i < n; i++) {
+				cin >> c[i];
+			}
+			cin >> m;
+			vector<int> w = vector<int>(m);
+			for(int i = 0; i < m; i++) {
+				cin >> w[i];
+			}
+			sort(c.rbegin(), c.rend());
+			int ans              = 0;
+			unsigned long long S = 1 << m;
+			vector<pair<int, int>> dp(S, {n, 0});
+			dp[0] = {0, 0};
+			for(unsigned long long mask = 0; mask < S; mask++) {
+				auto [i, used] = dp[mask];
+				if(i == n)
+					continue;
+				ans = max(ans, popcount(mask));
+				for(unsigned long long j = 0; j < m; j++) {
+					if(mask & (1 << j)) {
+						continue;
+					}
+					const unsigned long long next = mask | (1 << j);
+					if(used + w[j] <= c[i]) {
+						dp[next] = min(dp[next], make_pair(i, used + w[j]));
+					} else if(i + 1 < n && w[j] <= c[i + 1]) {
+						dp[next] = min(dp[next], make_pair(i + 1, w[j]));
+					}
+				}
+			}
+			cout << ans;
+			return 0;
+		}
+	}// namespace realhw47
 };// namespace nowcoder

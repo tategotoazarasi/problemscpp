@@ -176,6 +176,10 @@ namespace nowcoder {
 		};
 		int main(std::istream &cin, std::ostream &cout);
 	}// namespace realhw46
+
+	namespace realhw47 {
+		int main(std::istream &cin, std::ostream &cout);
+	}
 };// namespace nowcoder
 
 
