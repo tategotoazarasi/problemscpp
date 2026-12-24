@@ -386,4 +386,18 @@ namespace leetcode::hw {
 			ASSERT_EQ(ans, Solution::findSubstring(s, words));
 		}
 	}// namespace substring_with_concatenation_of_all_words
+
+	namespace find_eventual_safe_states {
+		TEST(find_eventual_safe_states, case1) {
+			vector<vector<int>> graph = {{1, 2}, {2, 3}, {5}, {0}, {5}, {}, {}};
+			const vector<int> ans     = {2, 4, 5, 6};
+			ASSERT_EQ(ans, Solution::eventualSafeNodes(graph));
+		}
+
+		TEST(find_eventual_safe_states, case2) {
+			vector<vector<int>> graph = {{1, 2, 3, 4}, {1, 2}, {3, 4}, {0, 4}, {}};
+			const vector<int> ans     = {4};
+			ASSERT_EQ(ans, Solution::eventualSafeNodes(graph));
+		}
+	}// namespace find_eventual_safe_states
 }// namespace leetcode::hw

@@ -187,6 +187,13 @@ namespace leetcode::hw {
 			static vector<int> findSubstring(string s, vector<string> &words);
 		};
 	}// namespace substring_with_concatenation_of_all_words
+
+	namespace find_eventual_safe_states {
+		class Solution {
+		public:
+			static vector<int> eventualSafeNodes(vector<vector<int>> &graph);
+		};
+	}// namespace find_eventual_safe_states
 }// namespace leetcode::hw
 
 #endif//PROBLEMSCPP_LEETCODE_HW_H

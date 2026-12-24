@@ -15,6 +15,7 @@
 #include <sstream>
 #include <stack>
 #include <unordered_map>
+#include <unordered_set>
 
 using namespace std;
 
@@ -606,4 +607,34 @@ namespace leetcode::hw {
 			return ans;
 		}
 	}// namespace substring_with_concatenation_of_all_words
+
+	namespace find_eventual_safe_states {
+		vector<int> Solution::eventualSafeNodes(vector<vector<int>> &graph) {
+			vector<int> ans                = {};
+			vector<unordered_set<int>> vec = vector<unordered_set<int>>(graph.size(), unordered_set<int>());
+			vector<int> in(graph.size(), 0);
+			for(int i = 0; i < graph.size(); i++) {
+				for(const int j: graph[i]) {
+					vec[j].insert(i);
+					in[i]++;
+				}
+			}
+			bool flag = true;
+			while(flag) {
+				flag = false;
+				for(int i = 0; i < graph.size(); i++) {
+					if(in[i] == 0) {
+						flag = true;
+						ans.push_back(i);
+						for(int j: vec[i]) {
+							in[j]--;
+						}
+						in[i] = -1;
+					}
+				}
+			}
+			sort(ans.begin(), ans.end());
+			return ans;
+		}
+	}// namespace find_eventual_safe_states
 }// namespace leetcode::hw
