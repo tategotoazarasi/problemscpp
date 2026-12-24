@@ -98,14 +98,14 @@ $(function(){ initResizable(false); });
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 类</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d9/d33/a03269.html">Frame</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/d13/a03271.html">Frame</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/da0/a03273.html">Solution</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d8/dbf/a03275.html">Solution</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:a68145e63835066f9f88d87748579480d" id="r_a68145e63835066f9f88d87748579480d"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68145e63835066f9f88d87748579480d">calc_stk</a> (stack&lt; <a class="el" href="../../d9/d33/a03269.html">Frame</a> &gt; &amp;stk)</td></tr>
+<tr class="memitem:a68145e63835066f9f88d87748579480d" id="r_a68145e63835066f9f88d87748579480d"><td class="memItemLeft" align="right" valign="top">long long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a68145e63835066f9f88d87748579480d">calc_stk</a> (stack&lt; <a class="el" href="../../df/d13/a03271.html">Frame</a> &gt; &amp;stk)</td></tr>
 <tr class="separator:a68145e63835066f9f88d87748579480d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada5eeaf859d929794a1d34df6372c065" id="r_ada5eeaf859d929794a1d34df6372c065"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada5eeaf859d929794a1d34df6372c065">TEST</a> (basic_calculator, case1)</td></tr>
 <tr class="separator:ada5eeaf859d929794a1d34df6372c065"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -130,43 +130,43 @@ $(function(){ initResizable(false); });
         <tr>
           <td class="memname">long long leetcode::hw::basic_calculator::calc_stk </td>
           <td>(</td>
-          <td class="paramtype">stack&lt; <a class="el" href="../../d9/d33/a03269.html">Frame</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>stk</em></span></td><td>)</td>
+          <td class="paramtype">stack&lt; <a class="el" href="../../df/d13/a03271.html">Frame</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>stk</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">在文件 <a class="el" href="../../d9/d77/a00095_source.html">leetcode_hw.cpp</a> 第 <a class="el" href="../../d9/d77/a00095_source.html#l00502">502</a> 行定义.</p>
-<div class="fragment"><div class="line"><span class="lineno">  502</span>                                              {</div>
-<div class="line"><span class="lineno">  503</span>            <span class="keywordflow">if</span>(stk.empty()) {</div>
-<div class="line"><span class="lineno">  504</span>                <span class="keywordflow">return</span> 0;</div>
-<div class="line"><span class="lineno">  505</span>            }</div>
-<div class="line"><span class="lineno">  506</span>            assert(!stk.top().is_op);</div>
-<div class="line"><span class="lineno">  507</span>            <span class="keywordtype">long</span> <span class="keywordtype">long</span> num = stk.top().num;</div>
-<div class="line"><span class="lineno">  508</span>            stk.pop();</div>
-<div class="line"><span class="lineno">  509</span>            <span class="keywordflow">if</span>(stk.empty()) {</div>
-<div class="line"><span class="lineno">  510</span>                <span class="keywordflow">return</span> num;</div>
-<div class="line"><span class="lineno">  511</span>            }</div>
-<div class="line"><span class="lineno">  512</span>            assert(stk.top().is_op);</div>
-<div class="line"><span class="lineno">  513</span>            <span class="keywordtype">char</span> c = stk.top().op;</div>
-<div class="line"><span class="lineno">  514</span>            stk.pop();</div>
-<div class="line"><span class="lineno">  515</span>            <span class="keywordflow">if</span>(c == <span class="charliteral">&#39;+&#39;</span>) {</div>
-<div class="line"><span class="lineno">  516</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="#a68145e63835066f9f88d87748579480d">calc_stk</a>(stk) + num;</div>
-<div class="line"><span class="lineno">  517</span>            }</div>
-<div class="line"><span class="lineno">  518</span>            <span class="keywordflow">if</span>(c == <span class="charliteral">&#39;-&#39;</span>) {</div>
-<div class="line"><span class="lineno">  519</span>                <span class="keywordflow">if</span>(!stk.empty() &amp;&amp; stk.top().is_op) {</div>
-<div class="line"><span class="lineno">  520</span>                    stk.emplace(0ll);</div>
-<div class="line"><span class="lineno">  521</span>                }</div>
-<div class="line"><span class="lineno">  522</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="#a68145e63835066f9f88d87748579480d">calc_stk</a>(stk) - num;</div>
-<div class="line"><span class="lineno">  523</span>            }</div>
-<div class="line"><span class="lineno">  524</span>            assert(c == <span class="charliteral">&#39;(&#39;</span>);</div>
-<div class="line"><span class="lineno">  525</span>            <span class="keywordflow">return</span> num;</div>
-<div class="line"><span class="lineno">  526</span>        }</div>
-<div class="ttc" id="aa00591_html_a68145e63835066f9f88d87748579480d"><div class="ttname"><a href="#a68145e63835066f9f88d87748579480d">leetcode::hw::basic_calculator::calc_stk</a></div><div class="ttdeci">long long calc_stk(stack&lt; Frame &gt; &amp;stk)</div><div class="ttdef"><b>定义</b> <a href="../../d9/d77/a00095_source.html#l00502">leetcode_hw.cpp:502</a></div></div>
+<p class="definition">在文件 <a class="el" href="../../d9/d77/a00095_source.html">leetcode_hw.cpp</a> 第 <a class="el" href="../../d9/d77/a00095_source.html#l00503">503</a> 行定义.</p>
+<div class="fragment"><div class="line"><span class="lineno">  503</span>                                              {</div>
+<div class="line"><span class="lineno">  504</span>            <span class="keywordflow">if</span>(stk.empty()) {</div>
+<div class="line"><span class="lineno">  505</span>                <span class="keywordflow">return</span> 0;</div>
+<div class="line"><span class="lineno">  506</span>            }</div>
+<div class="line"><span class="lineno">  507</span>            assert(!stk.top().is_op);</div>
+<div class="line"><span class="lineno">  508</span>            <span class="keywordtype">long</span> <span class="keywordtype">long</span> num = stk.top().num;</div>
+<div class="line"><span class="lineno">  509</span>            stk.pop();</div>
+<div class="line"><span class="lineno">  510</span>            <span class="keywordflow">if</span>(stk.empty()) {</div>
+<div class="line"><span class="lineno">  511</span>                <span class="keywordflow">return</span> num;</div>
+<div class="line"><span class="lineno">  512</span>            }</div>
+<div class="line"><span class="lineno">  513</span>            assert(stk.top().is_op);</div>
+<div class="line"><span class="lineno">  514</span>            <span class="keywordtype">char</span> c = stk.top().op;</div>
+<div class="line"><span class="lineno">  515</span>            stk.pop();</div>
+<div class="line"><span class="lineno">  516</span>            <span class="keywordflow">if</span>(c == <span class="charliteral">&#39;+&#39;</span>) {</div>
+<div class="line"><span class="lineno">  517</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="#a68145e63835066f9f88d87748579480d">calc_stk</a>(stk) + num;</div>
+<div class="line"><span class="lineno">  518</span>            }</div>
+<div class="line"><span class="lineno">  519</span>            <span class="keywordflow">if</span>(c == <span class="charliteral">&#39;-&#39;</span>) {</div>
+<div class="line"><span class="lineno">  520</span>                <span class="keywordflow">if</span>(!stk.empty() &amp;&amp; stk.top().is_op) {</div>
+<div class="line"><span class="lineno">  521</span>                    stk.emplace(0ll);</div>
+<div class="line"><span class="lineno">  522</span>                }</div>
+<div class="line"><span class="lineno">  523</span>                <span class="keywordflow">return</span> <a class="code hl_function" href="#a68145e63835066f9f88d87748579480d">calc_stk</a>(stk) - num;</div>
+<div class="line"><span class="lineno">  524</span>            }</div>
+<div class="line"><span class="lineno">  525</span>            assert(c == <span class="charliteral">&#39;(&#39;</span>);</div>
+<div class="line"><span class="lineno">  526</span>            <span class="keywordflow">return</span> num;</div>
+<div class="line"><span class="lineno">  527</span>        }</div>
+<div class="ttc" id="aa00591_html_a68145e63835066f9f88d87748579480d"><div class="ttname"><a href="#a68145e63835066f9f88d87748579480d">leetcode::hw::basic_calculator::calc_stk</a></div><div class="ttdeci">long long calc_stk(stack&lt; Frame &gt; &amp;stk)</div><div class="ttdef"><b>定义</b> <a href="../../d9/d77/a00095_source.html#l00503">leetcode_hw.cpp:503</a></div></div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00502">calc_stk()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00503">calc_stk()</a>.</p>
 
-<p class="reference">被这些函数引用 <a class="el" href="../../d9/d77/a00095_source.html#l00502">calc_stk()</a> , 以及 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">被这些函数引用 <a class="el" href="../../d9/d77/a00095_source.html#l00503">calc_stk()</a> , 以及 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -191,11 +191,11 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00335">335</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  335</span>                                      {</div>
-<div class="line"><span class="lineno">  336</span>            ASSERT_EQ(2, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;1 + 1&quot;</span>));</div>
+<div class="line"><span class="lineno">  336</span>            ASSERT_EQ(2, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;1 + 1&quot;</span>));</div>
 <div class="line"><span class="lineno">  337</span>        }</div>
-<div class="ttc" id="aa03273_html_a773475a523bee6edab1b3b905a5c91cf"><div class="ttname"><a href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">leetcode::hw::basic_calculator::Solution::calculate</a></div><div class="ttdeci">static int calculate(string s)</div><div class="ttdef"><b>定义</b> <a href="../../d9/d77/a00095_source.html#l00527">leetcode_hw.cpp:527</a></div></div>
+<div class="ttc" id="aa03275_html_a773475a523bee6edab1b3b905a5c91cf"><div class="ttname"><a href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">leetcode::hw::basic_calculator::Solution::calculate</a></div><div class="ttdeci">static int calculate(string s)</div><div class="ttdef"><b>定义</b> <a href="../../d9/d77/a00095_source.html#l00528">leetcode_hw.cpp:528</a></div></div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -220,10 +220,10 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00339">339</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  339</span>                                      {</div>
-<div class="line"><span class="lineno">  340</span>            ASSERT_EQ(3, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;2-1+2&quot;</span>));</div>
+<div class="line"><span class="lineno">  340</span>            ASSERT_EQ(3, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;2-1+2&quot;</span>));</div>
 <div class="line"><span class="lineno">  341</span>        }</div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -248,10 +248,10 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00343">343</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  343</span>                                      {</div>
-<div class="line"><span class="lineno">  344</span>            ASSERT_EQ(23, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;(1+(4+5+2)-3)+(6+8)&quot;</span>));</div>
+<div class="line"><span class="lineno">  344</span>            ASSERT_EQ(23, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;(1+(4+5+2)-3)+(6+8)&quot;</span>));</div>
 <div class="line"><span class="lineno">  345</span>        }</div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -276,10 +276,10 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00347">347</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  347</span>                                      {</div>
-<div class="line"><span class="lineno">  348</span>            ASSERT_EQ(2, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;-(3+-(5))&quot;</span>));</div>
+<div class="line"><span class="lineno">  348</span>            ASSERT_EQ(2, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;-(3+-(5))&quot;</span>));</div>
 <div class="line"><span class="lineno">  349</span>        }</div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -304,10 +304,10 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00351">351</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  351</span>                                      {</div>
-<div class="line"><span class="lineno">  352</span>            ASSERT_EQ(-2147483648, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;-2147483648&quot;</span>));</div>
+<div class="line"><span class="lineno">  352</span>            ASSERT_EQ(-2147483648, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;-2147483648&quot;</span>));</div>
 <div class="line"><span class="lineno">  353</span>        }</div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>
@@ -332,10 +332,10 @@ $(function(){ initResizable(false); });
 
 <p class="definition">在文件 <a class="el" href="../../d2/d1f/a00083_source.html">leetcode_hw_test.cpp</a> 第 <a class="el" href="../../d2/d1f/a00083_source.html#l00355">355</a> 行定义.</p>
 <div class="fragment"><div class="line"><span class="lineno">  355</span>                                      {</div>
-<div class="line"><span class="lineno">  356</span>            ASSERT_EQ(0, <a class="code hl_function" href="../../d3/da0/a03273.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;3-2-1&quot;</span>));</div>
+<div class="line"><span class="lineno">  356</span>            ASSERT_EQ(0, <a class="code hl_function" href="../../d8/dbf/a03275.html#a773475a523bee6edab1b3b905a5c91cf">Solution::calculate</a>(<span class="stringliteral">&quot;3-2-1&quot;</span>));</div>
 <div class="line"><span class="lineno">  357</span>        }</div>
 </div><!-- fragment -->
-<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00527">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
+<p class="reference">引用了 <a class="el" href="../../d9/d77/a00095_source.html#l00528">leetcode::hw::basic_calculator::Solution::calculate()</a>.</p>
 
 </div>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['problemscpp_0',['problemscpp',['../db/d6b/a04330.html',1,'']]]
+  ['problemscpp_0',['problemscpp',['../da/d16/a04336.html',1,'']]]
 ];

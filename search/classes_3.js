@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['detectsquares_0',['DetectSquares',['../d8/de6/a02061.html',1,'leetcode::detect_squares']]]
+  ['detectsquares_0',['DetectSquares',['../d2/d8a/a02063.html',1,'leetcode::detect_squares']]]
 ];
